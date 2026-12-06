@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : ic_launcher_foreground.xml
+    Description : Premier plan de l’icône du lanceur
+    Responsable(s) :
+     - EL AZZAOUY Aymane
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFE9B44C"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M34,50a20,20 0,1 0,40,0a20,20 0,1 0,-40,0" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFE9B44C"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M49.5,50a4.5,4.5 0,1 0,9,0a4.5,4.5 0,1 0,-9,0" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFE9B44C"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M54,30v15.5M54,54.5V70M34,50h15.5M58.5,50H74M39.9,35.9l10.9,10.9M57.2,53.2l10.9,10.9M68.1,35.9l-10.9,10.9M50.8,53.2l-10.9,10.9" />
+    <path
+        android:fillColor="#FFE9B44C"
+        android:pathData="M51,25h6v6h-6Z M51,69h6v6h-6Z M29,47h6v6h-6Z M73,47h6v6h-6Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF2FA37A"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30,82c4,-2.5 8,-2.5 12,0s8,2.5 12,0 8,-2.5 12,0 8,2.5 12,0" />
+</vector>

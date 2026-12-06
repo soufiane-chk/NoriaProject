@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : bg_scene_releve.xml
+    Description : Forme à dégradé et contour pointillé : fond du relevé ancien de 1921 (stuc crème des riads)
+    Responsable(s) :
+     - CHAKIR Soufiane
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:startColor="@color/noria_stuc"
+        android:endColor="@color/noria_stuc_fonce" />
+    <corners android:radius="16dp" />
+    <stroke
+        android:width="2dp"
+        android:color="@color/noria_cedre"
+        android:dashWidth="8dp"
+        android:dashGap="5dp" />
+</shape>

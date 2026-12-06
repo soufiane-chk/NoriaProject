@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : themes.xml
+    Description : Thème global inspiré de Fès (bleu nuit, terre cuite, safran, zellige) et styles réutilisables
+    Responsable(s) :
+     - EL AZIZ Amira
+-->
+<resources>
+
+    <!-- Thème de base : Material 3 sombre, sans ActionBar (chaque écran a sa Toolbar) -->
+    <style name="Base.Theme.Noria" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/noria_safran</item>
+        <item name="colorOnPrimary">@color/noria_cedre</item>
+        <item name="colorPrimaryContainer">@color/noria_safran_fonce</item>
+        <item name="colorOnPrimaryContainer">@color/noria_stuc</item>
+        <item name="colorSecondary">@color/noria_vert_zellige</item>
+        <item name="colorOnSecondary">@color/noria_nuit_fes</item>
+        <item name="colorSecondaryContainer">@color/noria_vert_zellige_fonce</item>
+        <item name="colorOnSecondaryContainer">@color/noria_texte</item>
+        <item name="colorSurface">@color/noria_surface</item>
+        <item name="colorOnSurface">@color/noria_texte</item>
+        <item name="colorOnSurfaceVariant">@color/noria_texte_secondaire</item>
+        <item name="colorOutline">@color/noria_contour</item>
+        <item name="colorError">@color/noria_erreur</item>
+        <item name="colorTertiary">@color/noria_terre_cuite</item>
+        <item name="android:colorBackground">@color/noria_nuit_fes</item>
+        <item name="android:windowBackground">@color/noria_nuit_fes</item>
+        <item name="android:statusBarColor">@color/noria_nuit_fes</item>
+        <item name="android:navigationBarColor">@color/noria_nuit_fes</item>
+        <item name="android:textColorPrimary">@color/noria_texte</item>
+        <item name="android:textColorSecondary">@color/noria_texte_secondaire</item>
+    </style>
+
+    <style name="Theme.Noria" parent="Base.Theme.Noria" />
+
+    <!-- Toolbar commune à tous les écrans -->
+    <style name="Noria.Toolbar" parent="">
+        <item name="android:background">@color/noria_terre_cuite</item>
+        <item name="android:elevation">4dp</item>
+        <item name="titleTextAppearance">@style/Noria.Toolbar.Titre</item>
+        <item name="titleTextColor">@color/noria_creme</item>
+        <item name="subtitleTextColor">@color/noria_creme_secondaire</item>
+    </style>
+
+    <!-- Titre de la Toolbar : police à empattements, rappel des manuscrits -->
+    <style name="Noria.Toolbar.Titre" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">19sp</item>
+    </style>
+
+    <!-- Carte arrondie (utilise la forme bg_carte) -->
+    <style name="Noria.Carte" parent="">
+        <item name="android:background">@drawable/bg_carte</item>
+        <item name="android:padding">16dp</item>
+    </style>
+
+    <!-- Textes -->
+    <style name="Noria.Texte.Titre" parent="">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textColor">@color/noria_safran</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Noria.Texte.Section" parent="">
+        <item name="android:textColor">@color/noria_vert_zellige</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <style name="Noria.Texte.Corps" parent="">
+        <item name="android:textColor">@color/noria_texte</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
+
+    <style name="Noria.Texte.Secondaire" parent="">
+        <item name="android:textColor">@color/noria_texte_secondaire</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- Cellules des tableaux de statistiques (TableLayout) -->
+    <style name="Noria.Cellule.Valeur" parent="">
+        <item name="android:textColor">@color/noria_safran</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">4dp</item>
+    </style>
+
+    <style name="Noria.Cellule.Libelle" parent="">
+        <item name="android:textColor">@color/noria_texte_secondaire</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">4dp</item>
+    </style>
+
+    <!-- Bouton secondaire (contour) -->
+    <style name="Noria.Bouton.Contour" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/noria_texte</item>
+        <item name="strokeColor">@color/noria_contour</item>
+    </style>
+</resources>

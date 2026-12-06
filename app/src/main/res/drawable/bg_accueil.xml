@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : bg_accueil.xml
+    Description : Forme à dégradé : fond de l’écran d’accueil
+    Responsable(s) :
+     - EL AZZAOUY Aymane
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="@color/noria_nuit_fes"
+        android:centerColor="@color/noria_surface"
+        android:endColor="@color/noria_nuit_fes" />
+</shape>

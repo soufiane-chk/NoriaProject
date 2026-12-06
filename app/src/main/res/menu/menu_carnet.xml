@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : menu_carnet.xml
+    Description : Menu d’options du carnet d’enquête (tri, effacement des notes)
+    Responsable(s) :
+     - EL AZIZ Amira
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_trier"
+        android:title="@string/menu_trier"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_effacer_notes"
+        android:title="@string/menu_effacer_notes"
+        app:showAsAction="never" />
+</menu>

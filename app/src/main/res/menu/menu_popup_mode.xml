@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : menu_popup_mode.xml
+    Description : PopupMenu associé au bouton « Mode » de la sélection des niveaux
+    Responsable(s) :
+     - EL AAMRANI Mustapha
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/popup_mode_facile"
+            android:title="@string/mode_facile" />
+
+        <item
+            android:id="@+id/popup_mode_normal"
+            android:title="@string/mode_normal" />
+
+        <item
+            android:id="@+id/popup_mode_difficile"
+            android:title="@string/mode_difficile" />
+    </group>
+</menu>

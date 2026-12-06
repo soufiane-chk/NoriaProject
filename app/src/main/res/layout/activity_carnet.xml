@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : activity_carnet.xml
+    Description : Interface du carnet de voyage (F4) : statistiques (TableLayout), filtre par salle (Spinner),
+                  liste des entrées (ListView), détail, ajout de notes et retour à la partie
+    Responsable(s) :
+     - EL AZIZ Amira
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/noria_nuit_fes"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".CarnetActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        style="@style/Noria.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar" />
+
+    <TableLayout
+        android:id="@+id/table_stats"
+        style="@style/Noria.Carte"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="16dp"
+        android:padding="8dp"
+        android:stretchColumns="*">
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/txt_nb_objets"
+                style="@style/Noria.Cellule.Valeur"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/txt_nb_preuves"
+                style="@style/Noria.Cellule.Valeur"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/txt_nb_notes"
+                style="@style/Noria.Cellule.Valeur"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </TableRow>
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                style="@style/Noria.Cellule.Libelle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/carnet_col_objets" />
+
+            <TextView
+                style="@style/Noria.Cellule.Libelle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/carnet_col_preuves" />
+
+            <TextView
+                style="@style/Noria.Cellule.Libelle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/carnet_col_notes" />
+        </TableRow>
+    </TableLayout>
+
+    <Spinner
+        android:id="@+id/spinner_filtre_carnet"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/list_carnet"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:choiceMode="singleChoice"
+            android:clipToPadding="false"
+            android:divider="@color/transparent"
+            android:dividerHeight="6dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp" />
+
+        <TextView
+            android:id="@+id/txt_carnet_vide"
+            style="@style/Noria.Texte.Secondaire"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="@string/carnet_vide"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/carte_detail_preuve"
+        style="@style/Noria.Carte"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txt_detail_preuve_titre"
+            style="@style/Noria.Texte.Titre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/carnet_aucune_selection"
+            android:textSize="17sp" />
+
+        <TextView
+            android:id="@+id/txt_detail_preuve_origine"
+            style="@style/Noria.Texte.Section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp" />
+
+        <TextView
+            android:id="@+id/txt_detail_preuve_description"
+            style="@style/Noria.Texte.Corps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/edit_note"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_champ"
+            android:hint="@string/carnet_hint_note"
+            android:imeOptions="actionDone"
+            android:importantForAutofill="no"
+            android:inputType="textCapSentences"
+            android:maxLength="120"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:textColor="@color/noria_texte"
+            android:textColorHint="@color/noria_texte_secondaire"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btn_ajouter_note"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/carnet_ajouter_note" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btn_retour_partie"
+        style="@style/Noria.Bouton.Contour"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:text="@string/carnet_retour_partie" />
+</LinearLayout>

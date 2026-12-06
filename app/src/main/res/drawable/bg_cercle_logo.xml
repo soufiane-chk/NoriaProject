@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : bg_cercle_logo.xml
+    Description : Médaillon à double anneau (safran et vert zellige), comme les motifs des portes de Fès
+    Responsable(s) :
+     - EL AZZAOUY Aymane
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/noria_surface" />
+            <stroke
+                android:width="3dp"
+                android:color="@color/noria_safran" />
+        </shape>
+    </item>
+    <item
+        android:bottom="6dp"
+        android:left="6dp"
+        android:right="6dp"
+        android:top="6dp">
+        <shape android:shape="oval">
+            <stroke
+                android:width="1.5dp"
+                android:color="@color/noria_vert_zellige" />
+        </shape>
+    </item>
+</layer-list>

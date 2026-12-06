@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : ic_carnet.xml
+    Description : Icône : carnet d’enquête
+    Responsable(s) :
+     - EL AZIZ Amira
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M6,2h12a2,2 0,0 1,2,2v16a2,2 0,0 1,-2,2H6a2,2 0,0 1,-2,-2V4a2,2 0,0 1,2,-2Z M8,7v1.5h8V7Z M8,11v1.5h8V11Z M8,15v1.5h5V15Z" />
+</vector>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : colors.xml
+    Description : Palette inspirée de Fès : bleu nuit de la médina, terre cuite des remparts,
+                  safran, vert des zelliges et stuc crème des riads
+    Responsable(s) :
+     - EL AZIZ Amira
+-->
+<resources>
+    <!-- Fonds : la médina de Fès la nuit -->
+    <color name="noria_nuit_fes">#FF0F1B36</color>
+    <color name="noria_surface">#FF1A2C52</color>
+    <color name="noria_surface_claire">#FF24407A</color>
+    <color name="noria_contour">#FF3A5A96</color>
+
+    <!-- Couleurs d’accent marocaines -->
+    <color name="noria_safran">#FFE9B44C</color>
+    <color name="noria_safran_fonce">#FF9A6B1F</color>
+    <color name="noria_vert_zellige">#FF2FA37A</color>
+    <color name="noria_vert_zellige_fonce">#FF1E6E52</color>
+    <color name="noria_terre_cuite">#FFA4472A</color>
+    <color name="noria_bleu_majorelle">#FF7C9BF2</color>
+
+    <!-- Relevé ancien : stuc crème et bois de cèdre -->
+    <color name="noria_stuc">#FFF3E3C3</color>
+    <color name="noria_stuc_fonce">#FFDCC59A</color>
+    <color name="noria_cedre">#FF5A3A1E</color>
+
+    <!-- Textes -->
+    <color name="noria_texte">#FFF4EEE2</color>
+    <color name="noria_texte_secondaire">#FFB4C0DA</color>
+    <color name="noria_creme">#FFF6E7C8</color>
+    <color name="noria_creme_secondaire">#FFEBC9A8</color>
+
+    <!-- États des salles et retours au joueur -->
+    <color name="etat_verrouille">#FF7482A0</color>
+    <color name="etat_accessible">#FF7C9BF2</color>
+    <color name="etat_resolu">#FF3DBB8A</color>
+    <color name="noria_erreur">#FFF07A62</color>
+
+    <!-- Couleur propre à chaque ville du voyage -->
+    <color name="ville_fes">#FF2FA37A</color>
+    <color name="ville_chefchaouen">#FF3F7FD9</color>
+    <color name="ville_marrakech">#FFC0452E</color>
+    <color name="ville_essaouira">#FF1D8FA3</color>
+    <color name="ville_merzouga">#FFC9741F</color>
+
+    <!-- Sélection dans les listes -->
+    <color name="noria_selection">#FF2A4A8A</color>
+    <color name="transparent">#00000000</color>
+</resources>

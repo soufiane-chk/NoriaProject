@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : menu_niveaux.xml
+    Description : Menu d’options de la sélection des niveaux
+    Responsable(s) :
+     - EL AAMRANI Mustapha
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_tout_afficher"
+        android:title="@string/menu_tout_afficher"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_accueil"
+        android:title="@string/menu_accueil"
+        app:showAsAction="never" />
+</menu>

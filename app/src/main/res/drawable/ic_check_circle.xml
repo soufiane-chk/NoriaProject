@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : ic_check_circle.xml
+    Description : Icône : salle résolue
+    Responsable(s) :
+     - EL AAMRANI Mustapha
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M2,12a10,10 0,1 1,20,0a10,10 0,1 1,-20,0Z M10,16.2L18,8.2 16.6,6.8 10,13.4 7.2,10.6 5.8,12Z" />
+</vector>

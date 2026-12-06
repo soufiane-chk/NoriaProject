@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : activity_jeu.xml
+    Description : Interface de jeu d’une ville (F3) : illustration et guide du voyageur,
+                  lieux à découvrir, énigme en deux étapes (culture puis « Qui suis-je ? »),
+                  indices, carnet, chronomètre et compteur d’erreurs
+    Responsable(s) :
+     - CHAKIR Soufiane
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/noria_nuit_fes"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".JeuActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        style="@style/Noria.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar" />
+
+    <ScrollView
+        android:id="@+id/scroll_jeu"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Ville : illustration et guide du voyageur superposés dans un FrameLayout -->
+            <FrameLayout
+                android:id="@+id/cadre_scene"
+                android:layout_width="match_parent"
+                android:layout_height="170dp">
+
+                <FrameLayout
+                    android:id="@+id/couche_present"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_scene_present">
+
+                    <ImageView
+                        android:id="@+id/img_scene_present"
+                        android:layout_width="110dp"
+                        android:layout_height="110dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/cd_image_salle"
+                        app:tint="@color/noria_vert_zellige" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/couche_releve"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_scene_releve"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/img_scene_releve"
+                        android:layout_width="110dp"
+                        android:layout_height="110dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/cd_image_salle"
+                        app:tint="@color/noria_cedre" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/txt_badge_scene"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|start"
+                    android:layout_margin="10dp"
+                    android:background="@drawable/bg_badge"
+                    android:paddingStart="12dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="3dp"
+                    android:text="@string/jeu_badge_present"
+                    android:textColor="@color/noria_safran"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+
+            <CheckBox
+                android:id="@+id/chk_releve"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/jeu_afficher_releve"
+                android:textColor="@color/noria_texte" />
+
+            <TextView
+                android:id="@+id/txt_recit"
+                style="@style/Noria.Texte.Corps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/txt_description_scene"
+                style="@style/Noria.Texte.Secondaire"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_carte"
+                android:padding="12dp"
+                android:textStyle="italic" />
+
+            <!-- Lieux à découvrir : un PopupMenu s’ouvre sur chaque bouton -->
+            <TextView
+                style="@style/Noria.Texte.Section"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/jeu_objets" />
+
+            <Button
+                android:id="@+id/btn_objet_1"
+                style="@style/Noria.Bouton.Contour"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="start|center_vertical"
+                app:icon="@drawable/ic_objet"
+                app:iconTint="@color/noria_vert_zellige" />
+
+            <Button
+                android:id="@+id/btn_objet_2"
+                style="@style/Noria.Bouton.Contour"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start|center_vertical"
+                app:icon="@drawable/ic_objet"
+                app:iconTint="@color/noria_vert_zellige" />
+
+            <Button
+                android:id="@+id/btn_objet_3"
+                style="@style/Noria.Bouton.Contour"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start|center_vertical"
+                app:icon="@drawable/ic_objet"
+                app:iconTint="@color/noria_vert_zellige" />
+
+            <!-- Énigme -->
+            <LinearLayout
+                android:id="@+id/carte_enigme"
+                style="@style/Noria.Carte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txt_etape"
+                    style="@style/Noria.Texte.Section"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/txt_question"
+                    style="@style/Noria.Texte.Corps"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/groupe_choix"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="vertical">
+
+                    <RadioButton
+                        android:id="@+id/radio_choix_1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <RadioButton
+                        android:id="@+id/radio_choix_2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <RadioButton
+                        android:id="@+id/radio_choix_3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <RadioButton
+                        android:id="@+id/radio_choix_4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </RadioGroup>
+
+                <LinearLayout
+                    android:id="@+id/zone_etape2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <EditText
+                        android:id="@+id/edit_reponse"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_champ"
+                        android:hint="@string/jeu_hint_reponse"
+                        android:imeOptions="actionDone"
+                        android:importantForAutofill="no"
+                        android:inputType="textNoSuggestions|textVisiblePassword"
+                        android:maxLength="20"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+                        android:textColor="@color/noria_texte"
+                        android:textColorHint="@color/noria_texte_secondaire" />
+
+                    <Button
+                        android:id="@+id/btn_choisir_valeur"
+                        style="@style/Noria.Bouton.Contour"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        app:icon="@drawable/ic_calendrier"
+                        app:iconTint="@color/noria_safran" />
+
+                    <TextView
+                        android:id="@+id/txt_valeur_choisie"
+                        style="@style/Noria.Texte.Secondaire"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/jeu_aucune_valeur" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btn_valider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/jeu_valider" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_indice"
+                    style="@style/Noria.Bouton.Contour"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    app:icon="@drawable/ic_indice"
+                    app:iconTint="@color/noria_safran" />
+
+                <Button
+                    android:id="@+id/btn_carnet"
+                    style="@style/Noria.Bouton.Contour"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:text="@string/jeu_carnet"
+                    app:icon="@drawable/ic_carnet"
+                    app:iconTint="@color/noria_safran" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Barre d’état de la partie -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/noria_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp">
+
+        <Chronometer
+            android:id="@+id/chrono"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/noria_safran"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txt_erreurs"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:textColor="@color/noria_erreur"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/txt_compteur_carnet"
+            style="@style/Noria.Texte.Secondaire"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+</LinearLayout>

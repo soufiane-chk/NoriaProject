@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : strings.xml
+    Description : Textes centralisés de l’application (interfaces, menus, dialogues et contenu des 5 villes)
+    Responsable(s) :
+     - EL AZZAOUY Aymane
+     - CHAKIR Soufiane
+     - EL AAMRANI Mustapha
+     - EL AZIZ Amira
+-->
+<resources>
+    <string name="app_name">NORIA</string>
+
+    <!-- ===================== Communs ===================== -->
+    <string name="sous_titre_jeu">Le grand voyage au Maroc</string>
+    <string name="action_annuler">Annuler</string>
+    <string name="action_fermer">Fermer</string>
+    <string name="action_confirmer">Confirmer</string>
+    <string name="action_supprimer">Supprimer</string>
+    <string name="joueur_par_defaut">Voyageur</string>
+    <string name="mode_facile">Facile</string>
+    <string name="mode_normal">Normal</string>
+    <string name="mode_difficile">Difficile</string>
+    <string name="mode_facile_description">3 indices par ville, erreurs peu pénalisées.</string>
+    <string name="mode_normal_description">2 indices par ville, score ×1,25.</string>
+    <string name="mode_difficile_description">1 seul indice par ville, erreurs très pénalisées, score ×1,5.</string>
+    <string name="etat_verrouillee">Verrouillée</string>
+    <string name="etat_accessible">Ouverte</string>
+    <string name="etat_resolue">Visitée</string>
+    <string name="cd_logo">Logo de NORIA : une roue à eau au-dessus des vagues</string>
+    <string name="cd_image_salle">Illustration de la ville</string>
+    <string name="cd_etat_salle">État de la ville</string>
+    <string name="cd_type_entree">Type d’entrée du carnet</string>
+
+    <!-- ===================== Accueil (F1) ===================== -->
+    <string name="accueil_titre">NORIA</string>
+    <string name="accueil_accroche">Cinq villes, cinq énigmes : traversez le Maroc de Fès jusqu’au Sahara !</string>
+    <string name="accueil_hint_nom">Nom du voyageur</string>
+    <string name="accueil_erreur_nom">Entrez votre nom pour commencer.</string>
+    <string name="accueil_nouvelle_partie">Commencer le voyage</string>
+    <string name="accueil_reprendre">Reprendre</string>
+    <string name="accueil_reprendre_salle">Reprendre : %1$s</string>
+    <string name="accueil_aucune_partie">Aucun voyage en cours</string>
+    <string name="accueil_regles">Règles du jeu</string>
+    <string name="accueil_progression">Villes visitées : %1$d / %2$d</string>
+    <string name="accueil_session_aucune">Prochain voyage : non planifié</string>
+    <string name="accueil_session_planifiee">Prochain voyage : %1$s</string>
+    <string name="accueil_session_enregistree">Voyage planifié le %1$s</string>
+    <string name="accueil_planifier">Planifier</string>
+
+    <string name="menu_regles">Règles</string>
+    <string name="menu_planifier">Planifier un voyage</string>
+    <string name="menu_reinitialiser">Réinitialiser la progression</string>
+    <string name="menu_a_propos">À propos</string>
+
+    <string name="dialogue_mode_titre">Choisissez votre mode de jeu</string>
+    <string name="dialogue_mode_commencer">Commencer</string>
+    <string name="regles_titre">Règles du jeu</string>
+    <string name="regles_texte">• Le voyage traverse 5 villes du Maroc : Fès, Chefchaouen, Marrakech, Essaouira et Merzouga.\n\n• Dans chaque ville, deux énigmes : une question de culture, puis une devinette « Qui suis-je ? ».\n\n• Cochez « Ouvrir le guide du voyageur » pour lire une information utile sur la ville.\n\n• Touchez les lieux à découvrir : ils donnent des indices. Gardez-les dans votre carnet de voyage.\n\n• Une mauvaise réponse vous laisse dans la ville mais coûte des points. Les indices aussi.\n\n• Terminez une ville pour débloquer la suivante et gagner un souvenir.</string>
+    <string name="reinitialiser_titre">Réinitialiser la progression ?</string>
+    <string name="reinitialiser_message">Toutes les villes seront reverrouillées et le carnet de voyage sera vidé. Cette action est définitive.</string>
+    <string name="reinitialiser_effectue">Progression réinitialisée</string>
+    <string name="a_propos_titre">À propos de NORIA</string>
+    <string name="a_propos_texte">NORIA – Le grand voyage au Maroc\nJeu d’énigmes et d’aventure à plusieurs niveaux : cinq villes marocaines à découvrir.\n\nModule Développement Mobile – EMSI\nGroupe G5 : Aymane EL AZZAOUY, Soufiane CHAKIR, Mustapha EL AAMRANI, Amira EL AZIZ\n\nEncadré par Salma OUSSAHI\nAnnée universitaire 2026–2027</string>
+
+    <!-- ===================== Niveaux (F2) ===================== -->
+    <string name="niveaux_titre">Choisir une ville</string>
+    <string name="niveaux_sous_titre">Voyageur : %1$s</string>
+    <string name="niveaux_mode">Mode : %1$s ▾</string>
+    <string name="niveaux_mode_change">Mode %1$s sélectionné</string>
+    <string name="niveaux_filtre">Afficher</string>
+    <string name="niveaux_vide">Aucune ville ne correspond à ce filtre.</string>
+    <string name="niveaux_numero">Étape %1$d</string>
+    <string name="niveaux_detail_titre">Étape %1$d · %2$s</string>
+    <string name="niveaux_aucune_selection">Touchez une ville pour voir son objectif.</string>
+    <string name="niveaux_objectif">Objectif : %1$s</string>
+    <string name="niveaux_meilleur_score">Meilleur score : %1$d · %2$s</string>
+    <string name="niveaux_jamais_resolue">Pas encore visitée.</string>
+    <string name="niveaux_verrouillee_info">Terminez la ville précédente pour ouvrir celle-ci.</string>
+    <string name="niveaux_commencer">Partir</string>
+    <string name="niveaux_rejouer">Revisiter cette ville</string>
+    <string name="niveaux_verrouillee_toast">Cette ville n’est pas encore ouverte.</string>
+    <string name="menu_tout_afficher">Afficher toutes les villes</string>
+    <string name="menu_accueil">Menu principal</string>
+
+    <!-- ===================== Jeu (F3) ===================== -->
+    <string name="jeu_sous_titre">Étape %1$d / %2$d · %3$s</string>
+    <string name="jeu_badge_present">La ville</string>
+    <string name="jeu_badge_releve">Guide du voyageur</string>
+    <string name="jeu_afficher_releve">Ouvrir le guide du voyageur</string>
+    <string name="jeu_objets">Lieux à découvrir</string>
+    <string name="jeu_etape">Énigme %1$d sur 2 · %2$s</string>
+    <string name="jeu_etape_observation">Culture</string>
+    <string name="jeu_etape_code">Qui suis-je ?</string>
+    <string name="jeu_hint_reponse">Votre réponse</string>
+    <string name="jeu_choisir_heure">Régler l’heure</string>
+    <string name="jeu_choisir_date">Choisir la date</string>
+    <string name="jeu_aucune_valeur">Aucune valeur choisie</string>
+    <string name="jeu_heure_choisie">Heure réglée : %1$02d h %2$02d</string>
+    <string name="jeu_date_choisie">Date choisie : %1$02d/%2$02d/%3$d</string>
+    <string name="jeu_valider">Valider</string>
+    <string name="jeu_indice">Indice (%1$d)</string>
+    <string name="jeu_carnet">Carnet</string>
+    <string name="jeu_erreurs">Erreurs : %1$d</string>
+    <string name="jeu_preuves">Carnet : %1$d</string>
+    <string name="jeu_choix_requis">Choisissez une réponse.</string>
+    <string name="jeu_saisie_requise">Saisissez une réponse.</string>
+    <string name="jeu_valeur_requise">Choisissez d’abord une date.</string>
+    <string name="jeu_bonne_observation">Bonne réponse ! Place à la devinette.</string>
+    <string name="jeu_mauvaise_reponse">Ce n’est pas ça… Réessayez !</string>
+
+    <string name="popup_inspecter">Découvrir</string>
+    <string name="popup_ajouter_carnet">Ajouter au carnet</string>
+    <string name="popup_comparer">Ouvrir le guide</string>
+    <string name="objet_ajoute">« %1$s » ajouté au carnet de voyage</string>
+    <string name="objet_deja_ajoute">« %1$s » est déjà dans le carnet</string>
+
+    <string name="indice_titre">Indices (%1$d / %2$d)</string>
+    <string name="indice_confirmer_titre">Utiliser un indice ?</string>
+    <string name="indice_confirmer_message">Un indice coûte des points. Il vous en reste %1$d dans cette ville.</string>
+    <string name="indice_utiliser">Utiliser</string>
+    <string name="indice_nouveau">Nouvel indice</string>
+    <string name="indice_epuises">Vous avez utilisé tous les indices autorisés dans ce mode.</string>
+    <string name="indice_aucun_titre">Plus d’indice</string>
+    <string name="indice_aucun_message">Le mode %1$s ne permet aucun indice supplémentaire. Relisez votre carnet de voyage !</string>
+
+    <string name="menu_indice">Indice</string>
+    <string name="menu_carnet">Carnet de voyage</string>
+    <string name="menu_recommencer">Recommencer la ville</string>
+    <string name="menu_journal">Journal du cycle de vie</string>
+    <string name="menu_quitter">Quitter la ville</string>
+    <string name="recommencer_titre">Recommencer la ville ?</string>
+    <string name="recommencer_message">Vos erreurs, indices et le chronomètre seront remis à zéro. Le carnet de voyage est conservé.</string>
+    <string name="quitter_titre">Quitter la ville ?</string>
+    <string name="quitter_message">Votre avancée est gardée : vous pourrez reprendre le voyage depuis l’accueil.</string>
+    <string name="journal_titre">Cycle de vie de JeuActivity</string>
+    <string name="journal_vide">Aucun événement enregistré.</string>
+    <string name="journal_effacer">Effacer</string>
+    <string name="salle_introuvable">Ville introuvable.</string>
+    <string name="jeu_nouvelle_tentative">Nouvelle tentative : record à battre %1$d</string>
+    <string name="jeu_partie_reprise">Voyage repris à l’énigme %1$d</string>
+
+    <!-- ===================== Carnet (F4) ===================== -->
+    <string name="carnet_titre">Carnet de voyage</string>
+    <string name="carnet_sous_titre">Depuis l’étape %1$d</string>
+    <string name="carnet_col_objets">Découvertes</string>
+    <string name="carnet_col_preuves">Souvenirs</string>
+    <string name="carnet_col_notes">Notes</string>
+    <string name="carnet_filtre_tout">Toutes les villes</string>
+    <string name="carnet_filtre_salle">%1$s</string>
+    <string name="carnet_filtre_notes">Mes notes</string>
+    <string name="carnet_vide">Rien ici pour l’instant. Découvrez les lieux de la ville et ajoutez-les au carnet.</string>
+    <string name="carnet_aucune_selection">Touchez une entrée pour la relire.</string>
+    <string name="carnet_origine">%1$s · Étape %2$d</string>
+    <string name="carnet_type_objet">Découverte</string>
+    <string name="carnet_type_preuve">Souvenir</string>
+    <string name="carnet_type_note">Note personnelle</string>
+    <string name="carnet_hint_note">Écrire une note (ex. : réponse à essayer)</string>
+    <string name="carnet_ajouter_note">Ajouter</string>
+    <string name="carnet_titre_note">Note n° %1$d</string>
+    <string name="carnet_note_ajoutee">Note ajoutée au carnet</string>
+    <string name="carnet_note_vide">La note est vide.</string>
+    <string name="carnet_supprimer_titre">Supprimer cette note ?</string>
+    <string name="carnet_suppression_impossible">Seules vos notes personnelles peuvent être supprimées.</string>
+    <string name="carnet_note_supprimee">Note supprimée</string>
+    <string name="carnet_retour_partie">Retour à la ville</string>
+    <string name="menu_trier">Trier par titre</string>
+    <string name="menu_effacer_notes">Effacer mes notes</string>
+    <string name="effacer_notes_titre">Effacer toutes vos notes ?</string>
+    <string name="effacer_notes_message">Les découvertes et les souvenirs restent dans le carnet.</string>
+    <string name="notes_effacees">%1$d note(s) effacée(s)</string>
+
+    <!-- ===================== Résultat (F5) ===================== -->
+    <string name="resultat_titre">Ville terminée</string>
+    <string name="resultat_bravo">Bravo, %1$s !</string>
+    <string name="resultat_salle">%1$s</string>
+    <string name="resultat_score">Score</string>
+    <string name="resultat_mode">Mode</string>
+    <string name="resultat_erreurs">Erreurs</string>
+    <string name="resultat_indices">Indices utilisés</string>
+    <string name="resultat_temps">Temps</string>
+    <string name="resultat_meilleur">Meilleur score</string>
+    <string name="resultat_indices_valeur">%1$d / %2$d</string>
+    <string name="resultat_temps_format">%1$d min %2$02d s</string>
+    <string name="resultat_preuve_obtenue">Souvenir obtenu</string>
+    <string name="resultat_progression">Progression : %1$d / %2$d villes visitées</string>
+    <string name="resultat_suivant">Ville suivante</string>
+    <string name="resultat_rejouer">Rejouer</string>
+    <string name="resultat_choisir_niveau">Choisir une ville</string>
+    <string name="resultat_menu">Menu principal</string>
+    <string name="resultat_fin_campagne">Voyage terminé : vous avez traversé tout le Maroc !</string>
+    <string name="resultat_nouveau_record">Nouveau record !</string>
+
+    <!-- ===================== Contenu des salles (données fictives) ===================== -->
+
+    <!-- Ville 1 : Fès -->
+    <string name="s1_titre">Fès, la capitale spirituelle</string>
+    <string name="s1_objectif">Découvrir la plus ancienne médina du Maroc et son art du zellige.</string>
+    <string name="s1_recit">Votre voyage commence à Fès. Derrière Bab Boujloud, la Porte bleue, s’étend un labyrinthe de ruelles, de souks et de fontaines.</string>
+    <string name="s1_present">Dans la médina : des artisans, des ânes chargés de cuir et l’odeur du pain chaud.</string>
+    <string name="s1_releve">Guide du voyageur : fondée en 859 par Fatima al-Fihri, la Quaraouiyine de Fès est considérée comme la plus ancienne université du monde encore en activité.</string>
+    <string name="s1_o1_nom">Bab Boujloud, la Porte bleue</string>
+    <string name="s1_o1_desc">L’entrée la plus célèbre de la médina : bleue côté ville, verte côté médina.</string>
+    <string name="s1_o2_nom">Fontaine Nejjarine</string>
+    <string name="s1_o2_desc">Une fontaine couverte de petits carreaux de céramique colorés, assemblés en étoiles.</string>
+    <string name="s1_o3_nom">Atelier d’artisan</string>
+    <string name="s1_o3_desc">Un artisan taille à la main de petits morceaux de terre cuite émaillée, un par un.</string>
+    <string name="s1_q1">Quelle université de Fès est considérée comme la plus ancienne du monde encore en activité ?</string>
+    <string name="s1_q2">Qui suis-je ? Je suis un petit carreau de céramique coloré. On m’assemble en motifs géométriques sur les murs et les fontaines.</string>
+    <string name="s1_preuve_titre">Carreau de zellige</string>
+    <string name="s1_preuve_desc">Un carreau vert et bleu taillé à la main, souvenir de Fès, la capitale spirituelle.</string>
+    <string-array name="s1_choix">
+        <item>Al Akhawayn</item>
+        <item>Al Quaraouiyine</item>
+        <item>Mohammed V</item>
+        <item>Ibn Tofaïl</item>
+    </string-array>
+    <string-array name="s1_indices">
+        <item>Ouvrez le guide du voyageur : il parle d’une université fondée en 859.</item>
+        <item>Regardez la fontaine Nejjarine et l’atelier d’artisan.</item>
+        <item>La réponse est le zellige.</item>
+    </string-array>
+
+    <!-- Ville 2 : Chefchaouen -->
+    <string name="s2_titre">Chefchaouen, la perle bleue</string>
+    <string name="s2_objectif">Percer le secret de la ville bleue du Rif.</string>
+    <string name="s2_recit">Au cœur des montagnes du Rif, vous entrez dans une petite ville où chaque mur, chaque porte et chaque escalier semble peint du même ciel.</string>
+    <string name="s2_present">Dans les ruelles : des marches peintes, des pots de fleurs et des chats endormis au soleil.</string>
+    <string name="s2_releve">Guide du voyageur : nichée dans les montagnes du Rif, Chefchaouen est célèbre dans le monde entier pour sa médina aux murs peints en bleu.</string>
+    <string name="s2_o1_nom">Pot de peinture</string>
+    <string name="s2_o1_desc">Un habitant repeint son mur chaque année, toujours avec la même couleur que le ciel.</string>
+    <string name="s2_o2_nom">Plateau en argent</string>
+    <string name="s2_o2_desc">Une théière et de petits verres décorés. On sert la boisson de haut pour faire de la mousse.</string>
+    <string name="s2_o3_nom">Bouquet de menthe</string>
+    <string name="s2_o3_desc">Des feuilles fraîches et parfumées, vendues au marché tous les matins.</string>
+    <string name="s2_q1">Quelle couleur recouvre les murs de la médina de Chefchaouen ?</string>
+    <string name="s2_q2">Qui suis-je ? Je suis une boisson chaude, verte et sucrée, servie dans de petits verres. On me verse de haut pour faire de la mousse.</string>
+    <string name="s2_preuve_titre">Petite théière en argent</string>
+    <string name="s2_preuve_desc">Le symbole de l’hospitalité marocaine, souvenir de Chefchaouen.</string>
+    <string-array name="s2_choix">
+        <item>Rouge</item>
+        <item>Bleu</item>
+        <item>Ocre</item>
+        <item>Blanc</item>
+    </string-array>
+    <string-array name="s2_indices">
+        <item>On surnomme Chefchaouen « la perle bleue ».</item>
+        <item>Le plateau en argent et le bouquet de menthe sont de bons indices.</item>
+        <item>La réponse est le thé à la menthe.</item>
+    </string-array>
+
+    <!-- Ville 3 : Marrakech -->
+    <string name="s3_titre">Marrakech, la ville rouge</string>
+    <string name="s3_objectif">Explorer la place la plus animée du Maroc et goûter son plat le plus célèbre.</string>
+    <string name="s3_recit">Les remparts ocre rouge de Marrakech s’illuminent au coucher du soleil. Au loin, le minaret de la Koutoubia domine la ville.</string>
+    <string name="s3_present">Sur la grande place : des conteurs, des musiciens gnaoua et des stands de jus d’orange.</string>
+    <string name="s3_releve">Guide du voyageur : la place Jemaa el-Fna, cœur de Marrakech, est inscrite par l’UNESCO au patrimoine culturel immatériel de l’humanité.</string>
+    <string name="s3_o1_nom">Minaret de la Koutoubia</string>
+    <string name="s3_o1_desc">Haut de 77 mètres, il est le symbole de Marrakech et se voit de très loin.</string>
+    <string name="s3_o2_nom">Stand de cuisine</string>
+    <string name="s3_o2_desc">Des plats en terre cuite fument sur les braises, fermés par un couvercle en forme de cône.</string>
+    <string name="s3_o3_nom">Remparts de la médina</string>
+    <string name="s3_o3_desc">Leur couleur ocre rouge a donné son surnom à la ville.</string>
+    <string name="s3_q1">Quelle grande place de Marrakech accueille conteurs, musiciens et marchands ?</string>
+    <string name="s3_q2">Qui suis-je ? Je suis un plat marocain. Je cuis lentement dans un pot en terre au couvercle pointu, qui porte le même nom que moi.</string>
+    <string name="s3_preuve_titre">Petit tajine en terre cuite</string>
+    <string name="s3_preuve_desc">Un tajine miniature peint à la main, souvenir de la ville rouge.</string>
+    <string-array name="s3_choix">
+        <item>Place Mohammed V</item>
+        <item>Place Jemaa el-Fna</item>
+        <item>Place Seffarine</item>
+        <item>Place Hassan II</item>
+    </string-array>
+    <string-array name="s3_indices">
+        <item>Le guide du voyageur cite une place inscrite par l’UNESCO.</item>
+        <item>Regardez le stand de cuisine : le plat et son pot ont le même nom.</item>
+        <item>La réponse est le tajine.</item>
+    </string-array>
+
+    <!-- Ville 4 : Essaouira -->
+    <string name="s4_titre">Essaouira, la cité des alizés</string>
+    <string name="s4_objectif">Découvrir le port balayé par le vent et le trésor de son arbre unique.</string>
+    <string name="s4_recit">Le vent souffle sur les remparts d’Essaouira. Dans le port, des dizaines de barques bleues dansent sur les vagues.</string>
+    <string name="s4_present">Sur le port : des pêcheurs, des mouettes et l’odeur des sardines grillées.</string>
+    <string name="s4_releve">Guide du voyageur : l’ancienne Mogador est un port célèbre pour son vent, ses remparts et sa médina classée au patrimoine mondial de l’UNESCO.</string>
+    <string name="s4_o1_nom">Barque bleue</string>
+    <string name="s4_o1_desc">Une barque de pêcheur qui revient au port avec les vagues de l’océan.</string>
+    <string name="s4_o2_nom">Coopérative de femmes</string>
+    <string name="s4_o2_desc">Des femmes cassent des noix entre deux pierres pour en extraire une huile dorée.</string>
+    <string name="s4_o3_nom">Arbre aux chèvres</string>
+    <string name="s4_o3_desc">Des chèvres grimpent dans un arbre épineux pour manger ses fruits. Cet arbre pousse presque uniquement dans le sud-ouest du Maroc.</string>
+    <string name="s4_q1">Au bord de quel océan se trouve Essaouira ?</string>
+    <string name="s4_q2">Qui suis-je ? On m’extrait d’un fruit qui pousse presque uniquement au Maroc. On m’utilise en cuisine et pour la peau. Je suis une huile précieuse.</string>
+    <string name="s4_preuve_titre">Flacon d’huile d’argan</string>
+    <string name="s4_preuve_desc">L’« or liquide » du Maroc, souvenir de la cité des alizés.</string>
+    <string-array name="s4_choix">
+        <item>La mer Méditerranée</item>
+        <item>L’océan Atlantique</item>
+        <item>L’océan Indien</item>
+        <item>L’océan Pacifique</item>
+    </string-array>
+    <string-array name="s4_indices">
+        <item>Essaouira se trouve sur la côte ouest du Maroc.</item>
+        <item>Regardez la coopérative de femmes et l’arbre aux chèvres.</item>
+        <item>La réponse est l’argan.</item>
+    </string-array>
+
+    <!-- Ville 5 : Merzouga -->
+    <string name="s5_titre">Merzouga, les portes du Sahara</string>
+    <string name="s5_objectif">Atteindre les grandes dunes et retrouver une date importante de l’histoire du Maroc.</string>
+    <string name="s5_recit">Dernière étape : à dos de dromadaire, vous traversez le sable doré. Le soir, un vieux nomade vous accueille sous sa tente.</string>
+    <string name="s5_present">Dans le désert : des dunes à perte de vue, un ciel immense et le silence.</string>
+    <string name="s5_releve">Guide du voyageur : près de Merzouga, les dunes de l’Erg Chebbi peuvent dépasser 150 mètres de haut.</string>
+    <string name="s5_o1_nom">Dromadaire</string>
+    <string name="s5_o1_desc">Il peut marcher plusieurs jours dans le désert sans boire.</string>
+    <string name="s5_o2_nom">Tente nomade</string>
+    <string name="s5_o2_desc">Le vieux nomade raconte : « En novembre 1975, 350 000 Marocains ont marché pacifiquement vers le Sahara. Le jour ? Comptez les lettres du mot SAHARA. »</string>
+    <string name="s5_o3_nom">Lanterne du désert</string>
+    <string name="s5_o3_desc">Une lanterne en cuivre ciselé qui éclaire la nuit sous les étoiles.</string>
+    <string name="s5_q1">Comment s’appellent les grandes dunes de sable près de Merzouga ?</string>
+    <string name="s5_q2">Le nomade vous demande la date de la Marche verte. Choisissez-la dans le calendrier.</string>
+    <string name="s5_preuve_titre">Rose des sables</string>
+    <string name="s5_preuve_desc">Un cristal formé par le désert : votre voyage à travers le Maroc est terminé !</string>
+    <string-array name="s5_choix">
+        <item>Jbel Toubkal</item>
+        <item>Erg Chebbi</item>
+        <item>Oued Drâa</item>
+        <item>Erg Chigaga</item>
+    </string-array>
+    <string-array name="s5_indices">
+        <item>Le guide du voyageur donne le nom des dunes de Merzouga.</item>
+        <item>Écoutez le nomade sous sa tente : novembre 1975, et le jour est le nombre de lettres de SAHARA.</item>
+        <item>Choisissez le 6 novembre 1975.</item>
+    </string-array>
+
+    <!-- Filtres de la liste des salles (Spinner) -->
+    <string-array name="filtres_salles">
+        <item>Toutes les villes</item>
+        <item>Villes ouvertes</item>
+        <item>Villes visitées</item>
+        <item>Villes verrouillées</item>
+    </string-array>
+</resources>

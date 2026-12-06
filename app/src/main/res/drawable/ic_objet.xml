@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : ic_objet.xml
+    Description : Icône : objet inspecté (loupe)
+    Responsable(s) :
+     - CHAKIR Soufiane
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10,3a7,7 0,1 0,0,14a7,7 0,1 0,0,-14Z M10,5.5a4.5,4.5 0,1 1,0,9a4.5,4.5 0,1 1,0,-9Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M14.8,16.2l1.4,-1.4 5.6,5.6 -1.4,1.4Z" />
+</vector>

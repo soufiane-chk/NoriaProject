@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : menu_jeu.xml
+    Description : Menu d’options de l’écran de jeu (indice, carnet, recommencer, cycle de vie, quitter)
+    Responsable(s) :
+     - CHAKIR Soufiane
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_indice"
+        android:icon="@drawable/ic_indice"
+        android:title="@string/menu_indice"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_carnet"
+        android:icon="@drawable/ic_carnet"
+        android:title="@string/menu_carnet"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_recommencer"
+        android:title="@string/menu_recommencer"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_journal"
+        android:title="@string/menu_journal"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_quitter"
+        android:title="@string/menu_quitter"
+        app:showAsAction="never" />
+</menu>

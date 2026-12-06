@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : NORIA – Les archives englouties
+    Fichier : ic_preuve.xml
+    Description : Icône : preuve obtenue (sceau)
+    Responsable(s) :
+     - EL AZIZ Amira
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M8.5,12.5l-2,9.5 5.5,-3 5.5,3 -2,-9.5Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,2a6,6 0,1 1,0,12a6,6 0,1 1,0,-12Z M12,5a3,3 0,1 0,0,6a3,3 0,1 0,0,-6Z" />
+</vector>
