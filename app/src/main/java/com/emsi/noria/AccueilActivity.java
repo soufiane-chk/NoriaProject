@@ -1,5 +1,5 @@
 /*
- * Projet : NORIA – Les archives englouties
+ * Projet : NORIA – Le grand voyage au Maroc
  * Fichier : AccueilActivity.java
  * Description : Interface d’accueil et menu principal (F1) : nouvelle partie avec choix
  *               du mode, reprise de la partie en cours, règles, planification d’une
@@ -20,6 +20,7 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioGroup;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -44,6 +45,7 @@ public class AccueilActivity extends AppCompatActivity {
     private EditText editNomJoueur;
     private Button btnReprendre;
     private TextView txtProgression;
+    private ProgressBar barreProgression;
     private TextView txtProchaineSession;
 
     @Override
@@ -58,10 +60,11 @@ public class AccueilActivity extends AppCompatActivity {
             actionBar.setSubtitle(R.string.sous_titre_jeu);
         }
 
-        donnees = DonneesJeu.get();
+        donnees = DonneesJeu.get(this);
         editNomJoueur = findViewById(R.id.edit_nom_joueur);
         btnReprendre = findViewById(R.id.btn_reprendre);
         txtProgression = findViewById(R.id.txt_progression);
+        barreProgression = findViewById(R.id.barre_progression);
         txtProchaineSession = findViewById(R.id.txt_prochaine_session);
         Button btnNouvellePartie = findViewById(R.id.btn_nouvelle_partie);
         Button btnRegles = findViewById(R.id.btn_regles);
@@ -95,6 +98,8 @@ public class AccueilActivity extends AppCompatActivity {
     private void actualiserAffichage() {
         txtProgression.setText(getString(R.string.accueil_progression,
                 donnees.getNombreSallesResolues(), donnees.getNombreSalles()));
+        barreProgression.setMax(donnees.getNombreSalles());
+        barreProgression.setProgress(donnees.getNombreSallesResolues());
 
         if (donnees.aPartieEnCours()) {
             Salle salle = donnees.getSalle(donnees.getPartieEnCours().salleId);

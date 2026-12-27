@@ -1,5 +1,5 @@
 /*
- * Projet : NORIA – Les archives englouties
+ * Projet : NORIA – Le grand voyage au Maroc
  * Fichier : JeuActivity.java
  * Description : Interface de jeu d’une ville (F3) : illustration et guide du voyageur
  *               (CheckBox + FrameLayout), lieux à découvrir (PopupMenu), énigme en deux
@@ -117,7 +117,7 @@ public class JeuActivity extends AppCompatActivity {
         journaliser(savedInstanceState == null ? "onCreate" : "onCreate (état restauré)");
         setContentView(R.layout.activity_jeu);
 
-        donnees = DonneesJeu.get();
+        donnees = DonneesJeu.get(this);
         // Données reçues : identifiant du niveau (getIntExtra) et mode (getStringExtra)
         int niveauId = getIntent().getIntExtra(Extras.NIVEAU_ID, 1);
         mode = ModeJeu.depuisNom(getIntent().getStringExtra(Extras.MODE));
@@ -149,7 +149,9 @@ public class JeuActivity extends AppCompatActivity {
         afficherReleve(chkReleve.isChecked());
         actualiserEtape();
         actualiserCompteurs();
-        enregistrerPartieEnCours();
+        if (savedInstanceState == null) {
+            enregistrerPartieEnCours();
+        }
     }
 
     @Override
@@ -216,6 +218,10 @@ public class JeuActivity extends AppCompatActivity {
         super.onRestoreInstanceState(savedInstanceState);
         // Les vues ayant un id (CheckBox, RadioButton, EditText) sont restaurées ici
         journaliser("onRestoreInstanceState");
+        if (salle != null) {
+            afficherReleve(chkReleve.isChecked());
+            enregistrerPartieEnCours();
+        }
     }
 
     private void restaurerEtat(Bundle etat) {
@@ -236,6 +242,16 @@ public class JeuActivity extends AppCompatActivity {
         erreurs = partie.erreurs;
         indicesUtilises = partie.indicesUtilises;
         tempsAccumuleMs = partie.tempsMs;
+        heureChoisie = partie.heure;
+        minuteChoisie = partie.minute;
+        jourChoisi = partie.jour;
+        moisChoisi = partie.mois;
+        anneeChoisie = partie.annee;
+        editReponse.setText(partie.reponse);
+        chkReleve.setChecked(partie.guide);
+        if (partie.choix >= 0 && partie.choix < radiosChoix.length) {
+            groupeChoix.check(radiosChoix[partie.choix].getId());
+        }
     }
 
     /** Sauvegarde légère pour le bouton « Reprendre » de l’accueil. */
@@ -250,6 +266,21 @@ public class JeuActivity extends AppCompatActivity {
         partie.erreurs = erreurs;
         partie.indicesUtilises = indicesUtilises;
         partie.tempsMs = tempsEcouleMs();
+        partie.reponse = editReponse.getText().toString();
+        partie.guide = chkReleve.isChecked();
+        partie.choix = -1;
+        for (int i = 0; i < radiosChoix.length; i++) {
+            if (radiosChoix[i].isChecked()) {
+                partie.choix = i;
+                break;
+            }
+        }
+        partie.heure = heureChoisie;
+        partie.minute = minuteChoisie;
+        partie.jour = jourChoisi;
+        partie.mois = moisChoisi;
+        partie.annee = anneeChoisie;
+        donnees.sauvegarder();
     }
 
     private void journaliser(String evenement) {
@@ -536,6 +567,7 @@ public class JeuActivity extends AppCompatActivity {
                 heureChoisie = h;
                 minuteChoisie = m;
                 afficherValeurChoisie();
+                enregistrerPartieEnCours();
             }, heure, minute, true).show();
         } else if (salle.getTypeReponse() == TypeReponse.DATE) {
             int annee = anneeChoisie > 0 ? anneeChoisie : 1921;
@@ -546,6 +578,7 @@ public class JeuActivity extends AppCompatActivity {
                 moisChoisi = m + 1;
                 jourChoisi = j;
                 afficherValeurChoisie();
+                enregistrerPartieEnCours();
             }, annee, mois, jour).show();
         }
     }

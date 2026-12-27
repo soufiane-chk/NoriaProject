@@ -1,5 +1,5 @@
 /*
- * Projet : NORIA – Les archives englouties
+ * Projet : NORIA – Le grand voyage au Maroc
  * Fichier : ResultatActivity.java
  * Description : Interface de résultat et de progression (F5) : bilan du niveau résolu
  *               (score, étoiles, erreurs, indices, temps), preuve obtenue, progression,
@@ -45,7 +45,7 @@ public class ResultatActivity extends AppCompatActivity {
             actionBar.setTitle(R.string.resultat_titre);
         }
 
-        donnees = DonneesJeu.get();
+        donnees = DonneesJeu.get(this);
 
         // Données reçues de JeuActivity
         Intent intent = getIntent();
