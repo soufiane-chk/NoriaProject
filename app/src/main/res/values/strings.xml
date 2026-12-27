@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Projet : NORIA – Les archives englouties
+    Projet : NORIA – Le grand voyage au Maroc
     Fichier : strings.xml
     Description : Textes centralisés de l’application (interfaces, menus, dialogues et contenu des 5 villes)
     Responsable(s) :
@@ -43,6 +43,7 @@
     <string name="accueil_reprendre_salle">Reprendre : %1$s</string>
     <string name="accueil_aucune_partie">Aucun voyage en cours</string>
     <string name="accueil_regles">Règles du jeu</string>
+    <string name="accueil_progression_barre">Progression des villes visitées</string>
     <string name="accueil_progression">Villes visitées : %1$d / %2$d</string>
     <string name="accueil_session_aucune">Prochain voyage : non planifié</string>
     <string name="accueil_session_planifiee">Prochain voyage : %1$s</string>
@@ -59,7 +60,7 @@
     <string name="regles_titre">Règles du jeu</string>
     <string name="regles_texte">• Le voyage traverse 5 villes du Maroc : Fès, Chefchaouen, Marrakech, Essaouira et Merzouga.\n\n• Dans chaque ville, deux énigmes : une question de culture, puis une devinette « Qui suis-je ? ».\n\n• Cochez « Ouvrir le guide du voyageur » pour lire une information utile sur la ville.\n\n• Touchez les lieux à découvrir : ils donnent des indices. Gardez-les dans votre carnet de voyage.\n\n• Une mauvaise réponse vous laisse dans la ville mais coûte des points. Les indices aussi.\n\n• Terminez une ville pour débloquer la suivante et gagner un souvenir.</string>
     <string name="reinitialiser_titre">Réinitialiser la progression ?</string>
-    <string name="reinitialiser_message">Toutes les villes seront reverrouillées et le carnet de voyage sera vidé. Cette action est définitive.</string>
+    <string name="reinitialiser_message">La progression sera remise à zéro et le carnet de voyage sera vidé. Cette action est définitive.</string>
     <string name="reinitialiser_effectue">Progression réinitialisée</string>
     <string name="a_propos_titre">À propos de NORIA</string>
     <string name="a_propos_texte">NORIA – Le grand voyage au Maroc\nJeu d’énigmes et d’aventure à plusieurs niveaux : cinq villes marocaines à découvrir.\n\nModule Développement Mobile – EMSI\nGroupe G5 : Aymane EL AZZAOUY, Soufiane CHAKIR, Mustapha EL AAMRANI, Amira EL AZIZ\n\nEncadré par Salma OUSSAHI\nAnnée universitaire 2026–2027</string>
@@ -211,8 +212,8 @@
     <string name="s1_preuve_titre">Carreau de zellige</string>
     <string name="s1_preuve_desc">Un carreau vert et bleu taillé à la main, souvenir de Fès, la capitale spirituelle.</string>
     <string-array name="s1_choix">
-        <item>Al Akhawayn</item>
         <item>Al Quaraouiyine</item>
+        <item>Al Akhawayn</item>
         <item>Mohammed V</item>
         <item>Ibn Tofaïl</item>
     </string-array>
@@ -240,8 +241,8 @@
     <string name="s2_preuve_desc">Le symbole de l’hospitalité marocaine, souvenir de Chefchaouen.</string>
     <string-array name="s2_choix">
         <item>Rouge</item>
-        <item>Bleu</item>
         <item>Ocre</item>
+        <item>Bleu</item>
         <item>Blanc</item>
     </string-array>
     <string-array name="s2_indices">
@@ -296,9 +297,9 @@
     <string name="s4_preuve_desc">L’« or liquide » du Maroc, souvenir de la cité des alizés.</string>
     <string-array name="s4_choix">
         <item>La mer Méditerranée</item>
-        <item>L’océan Atlantique</item>
-        <item>L’océan Indien</item>
         <item>L’océan Pacifique</item>
+        <item>L’océan Indien</item>
+        <item>L’océan Atlantique</item>
     </string-array>
     <string-array name="s4_indices">
         <item>Essaouira se trouve sur la côte ouest du Maroc.</item>
@@ -323,8 +324,8 @@
     <string name="s5_preuve_titre">Rose des sables</string>
     <string name="s5_preuve_desc">Un cristal formé par le désert : votre voyage à travers le Maroc est terminé !</string>
     <string-array name="s5_choix">
-        <item>Jbel Toubkal</item>
         <item>Erg Chebbi</item>
+        <item>Jbel Toubkal</item>
         <item>Oued Drâa</item>
         <item>Erg Chigaga</item>
     </string-array>
