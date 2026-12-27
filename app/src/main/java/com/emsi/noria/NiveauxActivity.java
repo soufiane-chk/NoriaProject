@@ -1,5 +1,5 @@
 /*
- * Projet : NORIA – Les archives englouties
+ * Projet : NORIA – Le grand voyage au Maroc
  * Fichier : NiveauxActivity.java
  * Description : Interface de sélection des niveaux (F2) : liste des salles (ListView +
  *               ArrayAdapter), filtre par état (Spinner), changement de mode (PopupMenu),
@@ -73,7 +73,7 @@ public class NiveauxActivity extends AppCompatActivity {
             actionBar.setDisplayHomeAsUpEnabled(true);
         }
 
-        donnees = DonneesJeu.get();
+        donnees = DonneesJeu.get(this);
         listSalles = findViewById(R.id.list_salles);
         spinnerFiltre = findViewById(R.id.spinner_filtre);
         btnMode = findViewById(R.id.btn_mode);

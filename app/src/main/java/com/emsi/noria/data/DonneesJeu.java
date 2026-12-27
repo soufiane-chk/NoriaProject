@@ -1,14 +1,25 @@
 /*
- * Projet : NORIA – Les archives englouties
+ * Projet : NORIA – Le grand voyage au Maroc
  * Fichier : DonneesJeu.java
  * Description : Données fictives du jeu initialisées en Java (collections) :
  *               les 5 villes du voyage (Fès, Chefchaouen, Marrakech, Essaouira, Merzouga),
  *               le carnet de voyage, les notes et la progression.
- *               Instance unique partagée par toutes les activités (pas encore de base de données).
+ *               Instance unique partagée par toutes les activités, sauvegardée dans SQLite.
  * Responsable(s) :
  * - EL AAMRANI Mustapha
  */
 package com.emsi.noria.data;
+
+import android.content.Context;
+import android.content.ContentValues;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.content.SharedPreferences;
+import android.util.Log;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import com.emsi.noria.R;
 import com.emsi.noria.model.EtatSalle;
@@ -32,6 +43,8 @@ public final class DonneesJeu {
     public static final int FILTRE_VERROUILLEES = 3;
 
     private static DonneesJeu instance;
+    private final Context contexte;
+    private final NoriaDatabase database;
 
     private final List<Salle> salles = new ArrayList<>();
     /** Toutes les entrées possibles du carnet, indexées par identifiant. */
@@ -47,15 +60,225 @@ public final class DonneesJeu {
 
     private final PartieEnCours partieEnCours = new PartieEnCours();
 
-    private DonneesJeu() {
+    private DonneesJeu(Context context) {
+        contexte = context.getApplicationContext();
+        database = new NoriaDatabase(contexte);
         initialiserSalles();
+        charger();
     }
 
-    public static synchronized DonneesJeu get() {
+    public static synchronized DonneesJeu get(Context context) {
         if (instance == null) {
-            instance = new DonneesJeu();
+            instance = new DonneesJeu(context);
         }
         return instance;
+    }
+
+    // Les données du joueur sont enregistrées ensemble dans une transaction.
+    public void sauvegarder() {
+        SQLiteDatabase db = database.getWritableDatabase();
+        db.beginTransaction();
+        try {
+            // Effacer les tables enfants avant les villes (clés étrangères).
+            db.delete("partie_en_cours", null, null);
+            db.delete("decouvertes", null, null);
+            db.delete("notes", null, null);
+            db.delete("villes", null, null);
+            db.delete("joueur", null, null);
+
+            ContentValues joueur = new ContentValues();
+            joueur.put("id", 1);
+            joueur.put("nom", nomJoueur);
+            joueur.put("mode", modeCourant.name());
+            joueur.put("expedition", prochaineExpedition);
+            joueur.put("compteur_notes", compteurNotes);
+            db.insertOrThrow("joueur", null, joueur);
+
+            for (Salle salle : salles) {
+                ContentValues ville = new ContentValues();
+                ville.put("id", salle.getId());
+                ville.put("nom", contexte.getString(salle.getTitreRes()));
+                ville.put("etat", salle.getEtat().name());
+                ville.put("score", salle.getMeilleurScore());
+                ville.put("etoiles", salle.getMeilleuresEtoiles());
+                db.insertOrThrow("villes", null, ville);
+            }
+
+            int ordre = 0;
+            for (String id : idsDecouverts) {
+                Preuve preuve = catalogue.get(id);
+                ContentValues valeurs = new ContentValues();
+                valeurs.put("id", id);
+                valeurs.put("ville_id", preuve.getSalleId());
+                valeurs.put("type", preuve.getType().name());
+                valeurs.put("ordre", ordre++);
+                db.insertOrThrow("decouvertes", null, valeurs);
+            }
+
+            ordre = 0;
+            for (Preuve note : notes) {
+                ContentValues valeurs = new ContentValues();
+                valeurs.put("id", note.getId());
+                valeurs.put("ville_id", note.getSalleId());
+                valeurs.put("titre", note.getTitre(contexte));
+                valeurs.put("texte", note.getDescription(contexte));
+                valeurs.put("ordre", ordre++);
+                db.insertOrThrow("notes", null, valeurs);
+            }
+
+            if (aPartieEnCours()) {
+                ContentValues partie = new ContentValues();
+                partie.put("id", 1);
+                partie.put("ville_id", partieEnCours.salleId);
+                partie.put("mode", partieEnCours.mode);
+                partie.put("etape", partieEnCours.etape);
+                partie.put("erreurs", partieEnCours.erreurs);
+                partie.put("indices", partieEnCours.indicesUtilises);
+                partie.put("temps_ms", partieEnCours.tempsMs);
+                partie.put("reponse", partieEnCours.reponse);
+                partie.put("choix", partieEnCours.choix);
+                partie.put("guide", partieEnCours.guide ? 1 : 0);
+                partie.put("heure", partieEnCours.heure);
+                partie.put("minute", partieEnCours.minute);
+                partie.put("jour", partieEnCours.jour);
+                partie.put("mois", partieEnCours.mois);
+                partie.put("annee", partieEnCours.annee);
+                db.insertOrThrow("partie_en_cours", null, partie);
+            }
+
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    // Lecture des tables à l'ouverture de l'application.
+    private void charger() {
+        SQLiteDatabase db = database.getReadableDatabase();
+        boolean dejaInitialisee;
+        try (Cursor c = db.query("joueur", null, null, null, null, null, null)) {
+            dejaInitialisee = c.moveToFirst();
+            if (dejaInitialisee) {
+                nomJoueur = texte(c, "nom");
+                modeCourant = ModeJeu.depuisNom(texte(c, "mode"));
+                prochaineExpedition = c.getLong(c.getColumnIndexOrThrow("expedition"));
+                compteurNotes = entier(c, "compteur_notes");
+            }
+        }
+
+        if (!dejaInitialisee) {
+            // Reprendre une ancienne sauvegarde si l'application a été mise à jour.
+            chargerAnciennesPreferences();
+            sauvegarder();
+            return;
+        }
+
+        try (Cursor c = db.query("villes", null, null, null, null, null, "id")) {
+            while (c.moveToNext()) {
+                Salle salle = getSalle(entier(c, "id"));
+                if (salle != null) {
+                    EtatSalle etat = EtatSalle.valueOf(texte(c, "etat"));
+                    salle.setEtat(etat);
+                    if (etat == EtatSalle.RESOLUE) {
+                        salle.enregistrerResultat(entier(c, "score"), entier(c, "etoiles"));
+                    }
+                }
+            }
+        }
+        try (Cursor c = db.query("decouvertes", null, null, null, null, null, "ordre")) {
+            while (c.moveToNext()) {
+                String id = texte(c, "id");
+                if (catalogue.containsKey(id)) {
+                    idsDecouverts.add(id);
+                }
+            }
+        }
+        try (Cursor c = db.query("notes", null, null, null, null, null, "ordre")) {
+            while (c.moveToNext()) {
+                notes.add(new Preuve(texte(c, "id"), entier(c, "ville_id"),
+                        texte(c, "titre"), texte(c, "texte")));
+            }
+        }
+        try (Cursor c = db.query("partie_en_cours", null, null, null, null, null, null)) {
+            if (c.moveToFirst()) {
+                partieEnCours.salleId = entier(c, "ville_id");
+                partieEnCours.mode = texte(c, "mode");
+                partieEnCours.etape = entier(c, "etape");
+                partieEnCours.erreurs = entier(c, "erreurs");
+                partieEnCours.indicesUtilises = entier(c, "indices");
+                partieEnCours.tempsMs = c.getLong(c.getColumnIndexOrThrow("temps_ms"));
+                partieEnCours.reponse = texte(c, "reponse");
+                partieEnCours.choix = entier(c, "choix");
+                partieEnCours.guide = entier(c, "guide") == 1;
+                partieEnCours.heure = entier(c, "heure");
+                partieEnCours.minute = entier(c, "minute");
+                partieEnCours.jour = entier(c, "jour");
+                partieEnCours.mois = entier(c, "mois");
+                partieEnCours.annee = entier(c, "annee");
+            }
+        }
+    }
+
+    private static String texte(Cursor c, String colonne) {
+        return c.getString(c.getColumnIndexOrThrow(colonne));
+    }
+
+    private static int entier(Cursor c, String colonne) {
+        return c.getInt(c.getColumnIndexOrThrow(colonne));
+    }
+
+    // Import unique des données de la version précédente (aucune nouvelle écriture).
+    private void chargerAnciennesPreferences() {
+        SharedPreferences preferences = contexte.getSharedPreferences(
+                "noria_progression", Context.MODE_PRIVATE);
+        nomJoueur = preferences.getString("joueur", "");
+        modeCourant = ModeJeu.depuisNom(preferences.getString("mode", "NORMAL"));
+        prochaineExpedition = preferences.getLong("expedition", 0);
+        compteurNotes = preferences.getInt("compteur_notes", 0);
+
+        for (Salle salle : salles) {
+            String cle = "ville_" + salle.getId() + "_";
+            EtatSalle etat = EtatSalle.valueOf(
+                    preferences.getString(cle + "etat", salle.getEtat().name()));
+            salle.setEtat(etat);
+            if (etat == EtatSalle.RESOLUE) {
+                salle.enregistrerResultat(preferences.getInt(cle + "score", 0),
+                        preferences.getInt(cle + "etoiles", 0));
+            }
+        }
+
+        try {
+            JSONArray decouvertes = new JSONArray(preferences.getString("decouvertes", "[]"));
+            for (int i = 0; i < decouvertes.length(); i++) {
+                String id = decouvertes.getString(i);
+                if (catalogue.containsKey(id)) {
+                    idsDecouverts.add(id);
+                }
+            }
+            JSONArray tableauNotes = new JSONArray(preferences.getString("notes", "[]"));
+            for (int i = 0; i < tableauNotes.length(); i++) {
+                JSONObject objet = tableauNotes.getJSONObject(i);
+                notes.add(new Preuve(objet.getString("id"), objet.getInt("ville"),
+                        objet.getString("titre"), objet.getString("texte")));
+            }
+        } catch (JSONException e) {
+            Log.e("NORIA", "Impossible de lire une partie du carnet", e);
+        }
+
+        partieEnCours.salleId = preferences.getInt("partie_ville", 0);
+        partieEnCours.mode = preferences.getString("partie_mode", "NORMAL");
+        partieEnCours.etape = preferences.getInt("partie_etape", 1);
+        partieEnCours.erreurs = preferences.getInt("partie_erreurs", 0);
+        partieEnCours.indicesUtilises = preferences.getInt("partie_indices", 0);
+        partieEnCours.tempsMs = preferences.getLong("partie_temps", 0);
+        partieEnCours.reponse = preferences.getString("partie_reponse", "");
+        partieEnCours.choix = preferences.getInt("partie_choix", -1);
+        partieEnCours.guide = preferences.getBoolean("partie_guide", false);
+        partieEnCours.heure = preferences.getInt("partie_heure", -1);
+        partieEnCours.minute = preferences.getInt("partie_minute", -1);
+        partieEnCours.jour = preferences.getInt("partie_jour", -1);
+        partieEnCours.mois = preferences.getInt("partie_mois", -1);
+        partieEnCours.annee = preferences.getInt("partie_annee", -1);
     }
 
     // =====================================================================
@@ -68,7 +291,7 @@ public final class DonneesJeu {
                 .objet("S1_O1", R.string.s1_o1_nom, R.string.s1_o1_desc)
                 .objet("S1_O2", R.string.s1_o2_nom, R.string.s1_o2_desc)
                 .objet("S1_O3", R.string.s1_o3_nom, R.string.s1_o3_desc)
-                .etape1(R.string.s1_q1, R.array.s1_choix, 1)
+                .etape1(R.string.s1_q1, R.array.s1_choix, 0)
                 .etape2Texte(R.string.s1_q2, "zellige", "zelliges", "zellij", "zelige")
                 .indices(R.array.s1_indices)
                 .preuve("S1_P", R.string.s1_preuve_titre, R.string.s1_preuve_desc));
@@ -79,7 +302,7 @@ public final class DonneesJeu {
                 .objet("S2_O1", R.string.s2_o1_nom, R.string.s2_o1_desc)
                 .objet("S2_O2", R.string.s2_o2_nom, R.string.s2_o2_desc)
                 .objet("S2_O3", R.string.s2_o3_nom, R.string.s2_o3_desc)
-                .etape1(R.string.s2_q1, R.array.s2_choix, 1)
+                .etape1(R.string.s2_q1, R.array.s2_choix, 2)
                 .etape2Texte(R.string.s2_q2, "thé à la menthe", "thé", "atay", "thé vert",
                         "thé marocain", "thé vert à la menthe")
                 .indices(R.array.s2_indices)
@@ -102,7 +325,7 @@ public final class DonneesJeu {
                 .objet("S4_O1", R.string.s4_o1_nom, R.string.s4_o1_desc)
                 .objet("S4_O2", R.string.s4_o2_nom, R.string.s4_o2_desc)
                 .objet("S4_O3", R.string.s4_o3_nom, R.string.s4_o3_desc)
-                .etape1(R.string.s4_q1, R.array.s4_choix, 1)
+                .etape1(R.string.s4_q1, R.array.s4_choix, 3)
                 .etape2Texte(R.string.s4_q2, "argan", "huile d'argan", "huile argan")
                 .indices(R.array.s4_indices)
                 .preuve("S4_P", R.string.s4_preuve_titre, R.string.s4_preuve_desc));
@@ -113,7 +336,7 @@ public final class DonneesJeu {
                 .objet("S5_O1", R.string.s5_o1_nom, R.string.s5_o1_desc)
                 .objet("S5_O2", R.string.s5_o2_nom, R.string.s5_o2_desc)
                 .objet("S5_O3", R.string.s5_o3_nom, R.string.s5_o3_desc)
-                .etape1(R.string.s5_q1, R.array.s5_choix, 1)
+                .etape1(R.string.s5_q1, R.array.s5_choix, 0)
                 .etape2Date(R.string.s5_q2, 6, 11, 1975)
                 .indices(R.array.s5_indices)
                 .preuve("S5_P", R.string.s5_preuve_titre, R.string.s5_preuve_desc));
@@ -213,6 +436,7 @@ public final class DonneesJeu {
         if (partieEnCours.salleId == salleId) {
             partieEnCours.effacer();
         }
+        sauvegarder();
         return record;
     }
 
@@ -222,7 +446,11 @@ public final class DonneesJeu {
 
     /** @return true si l’entrée vient d’être ajoutée, false si elle y était déjà */
     public boolean decouvrir(String idPreuve) {
-        return catalogue.containsKey(idPreuve) && idsDecouverts.add(idPreuve);
+        boolean ajoute = catalogue.containsKey(idPreuve) && idsDecouverts.add(idPreuve);
+        if (ajoute) {
+            sauvegarder();
+        }
+        return ajoute;
     }
 
     public int getNombreDecouvertes() {
@@ -256,6 +484,7 @@ public final class DonneesJeu {
         compteurNotes++;
         Preuve note = new Preuve("NOTE_" + compteurNotes, salleId, titre, texte);
         notes.add(note);
+        sauvegarder();
         return note;
     }
 
@@ -264,13 +493,18 @@ public final class DonneesJeu {
     }
 
     public boolean supprimerNote(Preuve note) {
-        return notes.remove(note);
+        boolean supprime = notes.remove(note);
+        if (supprime) {
+            sauvegarder();
+        }
+        return supprime;
     }
 
     /** @return le nombre de notes effacées */
     public int effacerNotes() {
         int total = notes.size();
         notes.clear();
+        sauvegarder();
         return total;
     }
 
@@ -283,6 +517,7 @@ public final class DonneesJeu {
 
     public void setNomJoueur(String nomJoueur) {
         this.nomJoueur = nomJoueur == null ? "" : nomJoueur.trim();
+        sauvegarder();
     }
 
     public ModeJeu getModeCourant() {
@@ -291,6 +526,7 @@ public final class DonneesJeu {
 
     public void setModeCourant(ModeJeu modeCourant) {
         this.modeCourant = modeCourant;
+        sauvegarder();
     }
 
     /** @return date et heure en millisecondes, ou 0 si aucune expédition n’est planifiée */
@@ -300,6 +536,7 @@ public final class DonneesJeu {
 
     public void setProchaineExpedition(long millis) {
         this.prochaineExpedition = millis;
+        sauvegarder();
     }
 
     // =====================================================================
@@ -322,6 +559,7 @@ public final class DonneesJeu {
         notes.clear();
         compteurNotes = 0;
         partieEnCours.effacer();
+        sauvegarder();
     }
 
     /** État sauvegardé de la salle quittée en cours de route. */
@@ -332,6 +570,14 @@ public final class DonneesJeu {
         public int erreurs;
         public int indicesUtilises;
         public long tempsMs;
+        public String reponse = "";
+        public int choix = -1;
+        public boolean guide;
+        public int heure = -1;
+        public int minute = -1;
+        public int jour = -1;
+        public int mois = -1;
+        public int annee = -1;
 
         public void effacer() {
             salleId = 0;
@@ -339,6 +585,11 @@ public final class DonneesJeu {
             erreurs = 0;
             indicesUtilises = 0;
             tempsMs = 0;
+            mode = ModeJeu.NORMAL.name();
+            reponse = "";
+            choix = -1;
+            guide = false;
+            heure = minute = jour = mois = annee = -1;
         }
     }
 }

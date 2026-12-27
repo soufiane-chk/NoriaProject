@@ -1,5 +1,5 @@
 /*
- * Projet : NORIA – Les archives englouties
+ * Projet : NORIA – Le grand voyage au Maroc
  * Fichier : CarnetActivity.java
  * Description : Interface du carnet d’enquête (F4) : objets et preuves découverts
  *               (reçus de JeuActivity par Intent), filtre par salle (Spinner),
@@ -76,7 +76,7 @@ public class CarnetActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_carnet);
-        donnees = DonneesJeu.get();
+        donnees = DonneesJeu.get(this);
 
         // Données reçues de JeuActivity : niveau en cours et preuves découvertes
         niveauId = getIntent().getIntExtra(Extras.NIVEAU_ID, 1);
