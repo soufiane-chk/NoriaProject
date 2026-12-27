@@ -123,3 +123,63 @@ APK compilé automatiquement par GitHub : onglet **Actions** du dépôt → dern
 
 Configuration : `compileSdk 35`, `minSdk 24`, `targetSdk 35`, Java 11, AGP 8.7.3, Gradle 8.9,
 dépendances `appcompat`, `material`, `constraintlayout`.
+
+## 7. Dernières améliorations (version finale)
+
+- **SQLite** : la progression est conservée dans la base locale `noria.db`, créée au lancement
+  par `NoriaDatabase.java` (SQLiteOpenHelper), sans serveur ni connexion Internet.
+  `DonneesJeu.get(this)` initialise le Singleton ; `charger()` lit les tables via Cursor,
+  `sauvegarder()` enregistre l'ensemble des données dans une transaction SQL.
+  La sauvegarde SharedPreferences de la version précédente est importée une seule fois.
+- **Reprendre** : `JeuActivity` sauvegarde aussi le texte non validé, le choix QCM, le guide et la
+  date/heure lors de la mise en pause. `restaurerPartieEnCours()` rétablit ces informations.
+  Le Bundle reste utilisé pour les rotations. Une fermeture forcée avant la sauvegarde peut perdre
+  les dernières modifications non enregistrées ; la progression validée est sauvegardée immédiatement.
+- **QCM** : bonnes réponses aux positions A, C, B, D, A, respectivement.
+- **ProgressBar** : à l’accueil, `onResume()` actualise la barre et le nombre de villes terminées.
+- **Réinitialiser** : remet progression, notes et partie en cours à zéro, et conserve le nom, le mode
+  et la planification comme dans la version précédente.
+
+### Tests manuels avant soutenance
+
+1. Résoudre Fès, vérifier Chefchaouen débloquée, barre à 1/5, score et souvenir.
+2. Dans la deuxième ville, cocher le guide, écrire une réponse sans valider et quitter.
+   À l’accueil, appuyer sur Reprendre : le texte, le guide, l’étape et les compteurs sont conservés.
+3. Fermer l’application normalement et la relancer : vérifier progression, score, carnet et reprise.
+4. Ajouter deux notes, en supprimer une, relancer et vérifier la note restante.
+5. Faire pivoter l’écran en cours de jeu ; vérifier texte, date, chronomètre et guide.
+6. Réinitialiser depuis l’accueil ; relancer : retour à 0/5 et carnet vide.
+7. Aller jusqu’à Merzouga ; sélectionner une date, quitter, reprendre et vérifier la date.
+
+
+## 8. Base de données SQLite
+
+| Table | Contenu |
+|---|---|
+| `joueur` | Nom, mode, date du prochain voyage et compteur de notes |
+| `villes` | Les cinq villes, leur état, leur meilleur score et leurs étoiles |
+| `decouvertes` | Identifiants des objets et preuves collectés, ville et ordre de découverte |
+| `notes` | Notes personnelles, ville, titre et texte |
+| `partie_en_cours` | Ville, étape, temps, erreurs, indices, réponse, choix et date/heure |
+
+Les tables `decouvertes`, `notes` et `partie_en_cours` référencent `villes(id)`.
+Les énigmes et leurs réponses restent définies dans Java et les ressources XML.
+La base est créée dans le stockage privé de l'application et n'est pas versionnée sur GitHub.
+Elle est recréée automatiquement sur une nouvelle installation.
+
+### Vérifier la base dans Android Studio
+
+1. Lancer l'application en mode debug sur un téléphone ou un émulateur Android API 26 ou supérieur.
+2. Ouvrir **View > Tool Windows > App Inspection > Database Inspector**.
+3. Sélectionner le processus `com.emsi.noria` et ouvrir `noria.db`.
+4. Résoudre Fès, ajouter une note et vérifier les lignes avec ces requêtes :
+
+```sql
+SELECT * FROM villes;
+SELECT * FROM decouvertes;
+SELECT * FROM notes;
+SELECT * FROM partie_en_cours;
+```
+
+5. Fermer puis relancer l'application : les données doivent rester enregistrées.
+   Supprimer une note puis réinitialiser le voyage pour vérifier la suppression des données.
